@@ -4,3 +4,5 @@ dist/
 clawbot_data/
 *.log
 .DS_Store
+
+.env
