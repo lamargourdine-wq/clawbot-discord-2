@@ -7,3 +7,4 @@ clawbot_data/
 
 .env
 .env
+.DS_Store
