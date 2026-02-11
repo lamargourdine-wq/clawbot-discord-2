@@ -8,3 +8,7 @@ clawbot_data/
 .env
 .env
 .DS_Store
+
+.env
+.DS_Store
+node_modules/
