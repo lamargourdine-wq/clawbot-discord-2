@@ -1,0 +1,50 @@
+How to use in Discord
+!wf
+!wf show n8n_player_params_apply
+!wf import n8n_player_params_apply
+!wf import-all
+
+Lamars-MacBook-Pro:clawbot-discord lamargourdine$ node bot.mjs
+Clawbot logged in as Clawbot#9357
+(node:80646) DeprecationWarning: The ready event has been renamed to clientReady to distinguish it from the gateway READY event and will only emit under that name in v15. Please use clientReady instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+
+lamargourdine@Lamars-MacBook-Pro clawbot-discord % cat > check_env.js <<'JS'
+require('dotenv').config();
+console.log('DISCORD_TOKEN present?', !!process.env.DISCORD_TOKEN);
+console.log('DISCORD_TOKEN len=', (process.env.DISCORD_TOKEN || '').length);
+console.log('OPENCLAW_BIN=', process.env.OPENCLAW_BIN || '(missing)');
+JS
+node check_env.js
+
+[dotenv@17.2.4] injecting env (2) from .env -- tip: ⚙️  override existing env vars with { override: true }
+DISCORD_TOKEN present? true
+DISCORD_TOKEN len= 33
+OPENCLAW_BIN= /FULL/PATH/TO/openclaw/dist/index.js
+lamargourdine@Lamars-MacBook-Pro clawbot-discord % cat > check_env.js <<'JS'
+require('dotenv').config();
+console.log('DISCORD_TOKEN present?', !!process.env.DISCORD_TOKEN);
+console.log('DISCORD_TOKEN len=', (process.env.DISCORD_TOKEN || '').length);
+console.log('OPENCLAW_BIN=', process.env.OPENCLAW_BIN || '(missing)');
+JS
+node check_env.js
+
+[dotenv@17.2.4] injecting env (2) from .env -- tip: 👥 sync secrets across teammates & machines: https://dotenvx.com/ops
+DISCORD_TOKEN present? true
+DISCORD_TOKEN len= 33
+OPENCLAW_BIN= /FULL/PATH/TO/openclaw/dist/index.js
+lamargourdine@Lamars-MacBook-Pro clawbot-discord % node bot.mjs             
+Clawbot logged in as Clawbot#9357
+(node:55499) DeprecationWarning: The ready event has been renamed to clientReady to distinguish it from the gateway READY event and will only emit under that name in v15. Please use clientReady instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+^C
+lamargourdine@Lamars-MacBook-Pro clawbot-discord % node check_env.js
+[dotenv@17.2.4] injecting env (2) from .env -- tip: ⚙️  suppress all logs with { quiet: true }
+DISCORD_TOKEN present? true
+DISCORD_TOKEN len= 72
+OPENCLAW_BIN= /Users/lamargourdine/dev/openclaw/openclaw/dist/index.js
+lamargourdine@Lamars-MacBook-Pro clawbot-discord % node bot.mjs
+Clawbot logged in as Clawbot#9357
+(node:57502) DeprecationWarning: The ready event has been renamed to clientReady to distinguish it from the gateway READY event and will only emit under that name in v15. Please use clientReady instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
